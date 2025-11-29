@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد الأوامر الاحترافي (Prompt Generator)</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🚀 بناء أمرك الاحترافي للذكاء الاصطناعي</h1>
+        <p class="project-motto">
+            استخدم منهجيات هندسة الأوامر المُنظمة لضمان جودة ودقة المخرجات. اختر إطار العمل المناسب لتحديد السياق، الدور، التوجيهات، والتنسيق المطلوب بفعالية.
+        </p>
+        <a href="glossary.html" class="glossary-button">📖 المرجع الشامل للمصطلحات (100+)</a>
+    </header>
+
+    <section class="methodology-selection">
+        <div class="form-group">
+            <label>اختر إطار العمل (المنهجية):</label>
+            
+            <div class="framework-selector-buttons">
+                <input type="radio" id="select_analysis" name="framework" value="Analysis" onchange="toggleFields()">
+                <label for="select_analysis">تحليل البيانات والمعلومات</label>
+                
+                <input type="radio" id="select_agent" name="framework" value="Agent" onchange="toggleFields()">
+                <label for="select_agent">تحديد دور الخبير والوكيل</label>
+                
+                <input type="radio" id="select_content" name="framework" value="Content" onchange="toggleFields()">
+                <label for="select_content">توليد المحتوى المطلوب</label>
+                
+                <input type="radio" id="select_marketing" name="framework" value="Marketing" onchange="toggleFields()">
+                <label for="select_marketing">الحملات التسويقية والترويجية</label>
+            </div>
+            <input type="hidden" id="frameworkValueHolder" value="">
+        </div>
+    </section>
+
+    <section class="input-form">
+        <form id="promptForm">
+            
+            <div class="form-group hidden-field agent_field" data-frameworks="Agent">
+                <label for="role">الدور والصفة المحددة (Role):<span class="example-hint">(مثال: أنت محلل مالي دقيق...)</span></label>
+                <textarea id="role" placeholder="حدد الدور الذي يجب أن يتبناه النموذج بدقة."></textarea>
+            </div>
+            
+            <div class="form-group hidden-field analysis_field agent_field" data-frameworks="Analysis Agent">
+                <label for="instructions">التوجيهات المحددة والمهمة (Instructions):<span class="example-hint">(مثال: حلل البيانات خطوة بخطوة واقترح حلولاً...)</span></label>
+                <textarea id="instructions" placeholder="حدد المهمة التي يجب على الذكاء الاصطناعي تنفيذها بدقة ووضوح."></textarea>
+            </div>
+
+            <div class="form-group hidden-field agent_field marketing_field" data-frameworks="Agent Marketing">
+                <label for="constraints">القيود والشروط الإلزامية (Constraints):<span class="example-hint">(مثال: يجب ألا يتجاوز الرد 50 كلمة، استبعد المصطلحات العامية...)</span></label>
+                <textarea id="constraints" placeholder="حدد القواعد والقيود المطبقة على عملية المعالجة أو الإخراج (مثل الحجم، الأسلوب الممنوع، الوقت)."></textarea>
+            </div>
+
+            <div class="form-group hidden-field agent_field" data-frameworks="Agent">
+                <label for="examples">أمثلة للتحفيز القليل (Few-Shot Examples):<span class="example-hint">(مثال: قدم مثالاً للإجابة المطلوبة لتحديد النمط...)</span></label>
+                <textarea id="examples" placeholder="قدم مثالاً واحداً أو أكثر للنتيجة المثالية التي يجب محاكاتها."></textarea>
+            </div>
+
+            <div class="form-group hidden-field analysis_field content_field agent_field marketing_field" data-frameworks="Analysis Agent Content Marketing">
+                <label for="context">السياق والخلفية (Context):<span class="example-hint">(مثال: الجمهور المستهدف هم المراهقون في دول الخليج، أو القناة هي مدونة تقنية...)</span></label>
+                <textarea id="context" placeholder="حدد الخلفية، أو القناة، أو الجمهور المستهدف، أو أي معلومات ضرورية لفهم المهمة."></textarea>
+            </div>
+            
+            <div class="form-group hidden-field analysis_field" data-frameworks="Analysis">
+                <label for="inputData">البيانات المدخلة (Input Data):<span class="example-hint">(مثال: البيانات تشمل أعمدة 'اسم المنتج' و 'قيمة المبيعات'...)</span></label>
+                <textarea id="inputData" placeholder="قم بإدراج البيانات النصية أو تحديد نوع البيانات التي سيعمل عليها النموذج (مثل جدول، نص طويل، قائمة نقاط)."></textarea>
+            </div>
+
+            <div class="form-group hidden-field content_field" data-frameworks="Content">
+                <label for="message">الفكرة الجوهرية للرسالة (Core Message):<span class="example-hint">(مثال: أهمية التوفير المبكر للمستقبل المالي للأفراد.)</span></label>
+                <textarea id="message" placeholder="حدد الفكرة الجوهرية والرسالة الأساسية التي يجب أن ينقلها المحتوى."></textarea>
+            </div>
+            
+            <div class="form-group hidden-field content_field" data-frameworks="Content">
+                <label for="intention">الهدف من المحتوى (Intention):<span class="example-hint">(مثال: إقناع القارئ بالاشتراك في النشرة البريدية، أو تعليم مفهوم جديد.)</span></label>
+                <textarea id="intention" placeholder="ما هي النتيجة التي تريد تحقيقها من هذا المحتوى؟"></textarea>
+            </div>
+            
+            <div class="form-group hidden-field content_field" data-frameworks="Content">
+                <label for="rhythmStyle">النبرة والأسلوب (Tone & Style):<span class="example-hint">(مثال: أسلوب مُحفز وودود، بنبرة رسمية وموضوعية.)</span></label>
+                <textarea id="rhythmStyle" placeholder="حدد النبرة، والمشاعر، وشكل اللغة المستخدمة في النص."></textarea>
+            </div>
+
+            <div class="form-group hidden-field marketing_field" data-frameworks="Marketing">
+                <label for="offer">المنتج أو الخدمة المُقدمة (Offer):<span class="example-hint">(مثال: خصم 25% على جميع المنتجات، أو جلسة استشارية مجانية.)</span></label>
+                <textarea id="offer" placeholder="ما هو المنتج أو الخدمة أو الميزة التي يتم الترويج لها؟"></textarea>
+            </div>
+            
+            <div class="form-group hidden-field marketing_field" data-frameworks="Marketing">
+                <label for="styleMarketing">الأسلوب التسويقي والنبرة العامة:<span class="example-hint">(مثال: أسلوب أنيق ومُقنع بلمسة من الفخامة.)</span></label>
+                <textarea id="styleMarketing" placeholder="حدد النمط التسويقي المطلوب (مثل: سرد قصصي، إحصائي، مقارن)."></textarea>
+            </div>
+            
+            <div class="form-group hidden-field marketing_field" data-frameworks="Marketing">
+                <label for="targetAudience">الجمهور المستهدف (Target Audience):<span class="example-hint">(مثال: سيدات بين 25-45 سنة مهتمات بالتنظيف الذكي.)</span></label>
+                <textarea id="targetAudience" placeholder="وصف دقيق للعميل المثالي (الخصائص الديموغرافية والاهتمامات)."></textarea>
+            </div>
+            
+            <div class="form-group hidden-field marketing_field" data-frameworks="Marketing">
+                <label for="desiredResult">النتيجة المرجوة من الحملة (Desired Result):<span class="example-hint">(مثال: زيادة نسبة النقر إلى الظهور 3%، أو تحقيق 500 عملية شراء.)</span></label>
+                <textarea id="desiredResult" placeholder="ما هو الهدف النهائي القابل للقياس الذي تهدف إليه الحملة؟"></textarea>
+            </div>
+            
+            <div class="form-group hidden-field analysis_field content_field agent_field marketing_field" data-frameworks="Analysis Agent Content Marketing">
+                <label for="outputFormat">التنسيق النهائي المطلوب (Output Format):<span class="example-hint">(مثال: جدول بثلاثة أعمدة، أو مُقسماً إلى مقدمة وجسم وخاتمة، أو تنسيق JSON.)</span></label>
+                <textarea id="outputFormat" placeholder="حدد الهيكل والشكل الدقيق الذي يجب أن يكون عليه الرد."></textarea>
+            </div>
+        
+            <button type="button" onclick="generatePrompt()">توليد الأمر الاحترافي</button>
+        </form>
+    </section>
+
+    <section class="output-area">
+        <div class="prompt-output-area">
+            <label for="generatedPrompt">الأمر المُولد (جاهز للنسخ واللصق):</label>
+            <textarea id="generatedPrompt" readonly placeholder="سيظهر الأمر الاحترافي الذي تم تجميعه هنا..." rows="10"></textarea>
+            
+            <div class="action-buttons">
+                <button type="button" class="action-btn copy-btn" onclick="copyPrompt()">📋 نسخ الأمر</button>
+                <button type="button" class="action-btn export-btn" onclick="exportPrompt()">💾 تصدير (TXT)</button>
+                <button type="button" class="action-btn clear-btn" onclick="clearForm()">🗑️ مسح الكل</button>
+                <button type="button" class="action-btn print-btn" onclick="printPrompt()">🖨️ طباعة</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="engagement-bar">
+        <div class="stats-area">
+            <span>👁️ الزوار: <span id="visitorCount">0</span></span>
+        </div>
+        <div class="social-actions">
+            <button class="social-btn like-btn" onclick="handleLike()">👍 أعجبني <span id="likeCount">0</span></button>
+            <button class="social-btn global-share-btn" onclick="shareApp()">🔗 مشاركة الأداة</button>
+        </div>
+    </section>
+    
+    <section class="ethical-disclaimer">
+        <h2>🛡️ التزامنا الأخلاقي (Ethical Commitment)</h2>
+        <p>إن هذا المولد مُصمم لخدمة الخير والإفادة العامة. يرجى استخدامه في: تعزيز المعرفة، تبسيط المعلومات، خدمة القضايا النبيلة، ودعم التنمية المستدامة. يُمنع منعاً باتاً استخدام هذه الأداة في أي نشاط ضار، أو نشر معلومات مضللة، أو أي عمل يتعارض مع قيم النزاهة واحترام الآخرين. كن عاملاً للخير.</p>
+    </section>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <p>إعداد وتصميم: **يحيى عراجي**</p>
+        <div class="contact-links">
+            <span class="contact-label">للتواصل:</span>
+            <a href="https://wa.me/96176511112" target="_blank" class="whatsapp-link">واتساب (+96176511112)</a>
+            <span class="contact-separator">|</span>
+            <a href="mailto:yahya_araji@hotmail.com" class="email-link">البريد الإلكتروني</a>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js" defer></script> 
+</body>
+</html>
